@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: emp-service
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3307}/${DATABASE:training}
+    username: ${DB_USER:root}
+    password: ${DB_USER:root}
+  jpa:
+    show_sql: true
+server:
+  port: 8081
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  datadog:
+    metrics:
+      export:
+        apiKey: 5f282dbfccc87ec0ee87fbf65b4a40d7
+        uri: https://api.us5.datadoghq.com
+        step: 5s
+
+logging:
+  level:
+    root: DEBUG
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://${EUREKA_HOST:localhost}:${EUREKA_PORT:8761}/eureka/
